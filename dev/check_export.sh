@@ -6,7 +6,9 @@
 # and un-ignore it in .gitattributes.
 set -euo pipefail
 
-EXPECTED="LICENSE
+EXPECTED="CODEOWNERS
+LICENSE
+SECURITY.md
 action.yaml
 scripts/
 scripts/cancel.sh"
