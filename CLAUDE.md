@@ -48,8 +48,8 @@ BSD/macOS; Windows is not supported and not tested) and is tested with
   comment, never to tags or branches.
 - Workflows use least-privilege `permissions` and set `timeout-minutes` on jobs.
 - Only ship what the action needs at runtime: files the action itself uses (`action.yaml`,
-  `LICENSE`, the scripts it calls) and `SECURITY.md` and `CODEOWNERS` (kept so OpenSSF Scorecard
-  finds them: it reads the GitHub tarball, which applies `export-ignore`) are exported, and
+  `LICENSE`, the scripts it calls) and `README.md`, `SECURITY.md` and `CODEOWNERS` (kept so OpenSSF
+  Scorecard finds them: it reads the GitHub tarball, which applies `export-ignore`) are exported, and
   `.gitattributes` marks everything else `export-ignore`. When the action starts using a new file,
   un-ignore it there. Never make the
   action read tests, fixtures or other repo files that are not exported. Check the exported set

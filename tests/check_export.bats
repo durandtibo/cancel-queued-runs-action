@@ -21,7 +21,7 @@ setup() {
 	git init -q
 	git config user.email t@example.com
 	git config user.name t
-	touch LICENSE CODEOWNERS SECURITY.md action.yaml scripts/cancel.sh
+	touch LICENSE CODEOWNERS README.md SECURITY.md action.yaml scripts/cancel.sh
 	printf '/scripts/ export-ignore\n' >.gitattributes
 	git add -A
 	git commit -q -m init

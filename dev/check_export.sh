@@ -8,6 +8,7 @@ set -euo pipefail
 
 EXPECTED="CODEOWNERS
 LICENSE
+README.md
 SECURITY.md
 action.yaml
 scripts/
