@@ -1,6 +1,7 @@
 SHELL = /bin/bash
 
-include .make/all.mk
+# .make/ is not exported in the release archive (see .gitattributes), so skip it when it is missing.
+-include .make/all.mk
 
 .PHONY: lint-bats
 lint-bats: ## Check that the bats assertions do not pass vacuously on bash 3.2
