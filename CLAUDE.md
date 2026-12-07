@@ -47,13 +47,14 @@ BSD/macOS; Windows is not supported and not tested) and is tested with
 - Pin third-party actions in workflows to commit SHAs with a `# ratchet:<owner>/<repo>@<tag>`
   comment, never to tags or branches.
 - Workflows use least-privilege `permissions` and set `timeout-minutes` on jobs.
-- Only ship what the action needs at runtime: files the action itself uses (`action.yaml`,
-  `LICENSE`, the scripts it calls) and `SECURITY.md` and `CODEOWNERS` (kept so OpenSSF Scorecard
-  finds them: it reads the GitHub tarball, which applies `export-ignore`) are exported, and
-  `.gitattributes` marks everything else `export-ignore`. When the action starts using a new file,
-  un-ignore it there. Never make the
-  action read tests, fixtures or other repo files that are not exported. Check the exported set
-  with `git archive --worktree-attributes HEAD | tar t`.
+- Ship everything by default and ignore only the big directories that the action does not use at
+  runtime (`.gitattributes`: `.make/`, `dev/`, `review/` and `tests/`). The archive is also what
+  tools such as OpenSSF Scorecard read (the GitHub tarball applies `export-ignore`), so `README.md`,
+  `SECURITY.md`, `CODEOWNERS` and `.github/` must stay in it. Do not ignore a small file to save
+  space. When the action starts using a file of an ignored directory, move it or stop ignoring the
+  directory, add it to `REQUIRED` in `dev/check_export.sh`. Never make the action read the ignored
+  directories. Check the archive with `make check-export` (it runs on the committed `HEAD`) or `git
+archive --worktree-attributes HEAD | tar t`.
 
 ## Shell script rules (`scripts/cancel.sh`)
 
@@ -76,7 +77,7 @@ Files are prefixed by role:
   - `ci-shell-bash32.yaml`: bats tests with the system bash 3.2 on macOS.
   - `ci-mutation-check.yaml`: breaks `scripts/cancel.sh` on purpose (`dev/mutants.txt`) and fails if
     the tests do not notice.
-  - `ci-export.yaml`: checks the exported set (`make check-export`, `dev/check_export.sh`).
+  - `ci-export.yaml`: checks the archive (`make check-export`, `dev/check_export.sh`).
   - `ci-gh-contract.yaml`: checks with the real `gh` how a failed POST reports its HTTP code
     (`make check-gh-contract`, `dev/check_gh_contract.sh`); the only action check with `actions: write`.
   - `ci-action.yaml`: runs the action from this checkout (`uses: ./`), i.e. the version not
@@ -152,9 +153,8 @@ Rules:
   runner before it, so it cannot pass for the wrong reason.
 - Tests have no side effects outside the runner: `dry-run`, mocks, throwaway files. If something
   cannot be tested in CI, write down which check covers it.
-- Check what is shipped: the exported set (`git archive --worktree-attributes HEAD | tar t`) must
-  contain every file the action needs, because `uses: ./` runs the whole checkout and hides a
-  missing file.
+- Check what is shipped: the archive (`make check-export`) must contain every file the action needs
+  and stay small, because `uses: ./` runs the whole checkout and hides a missing file.
 - Set `timeout-minutes` and `fail-fast: false` on matrix jobs. Put assertions shared by the local
   and released runs in one script, not in two workflows.
 - Keep the README inputs and outputs in step with `action.yaml` (`tests/action_readme_sync.bats`).
