@@ -6,7 +6,7 @@
 setup() {
 	REPO_ROOT="$(cd "${BATS_TEST_DIRNAME}/.." && pwd)"
 	SCRIPT="${REPO_ROOT}/dev/check_export.sh"
-	TMP_REPO="${BATS_TEST_TMPDIR}/repo"
+	TMP_REPO="${BATS_TEST_TMPDIR:-$(mktemp -d)}/repo"
 }
 
 # Create a throwaway git repository with the required files, the given extra files (paths) and the
