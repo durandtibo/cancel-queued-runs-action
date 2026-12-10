@@ -90,6 +90,8 @@ Files are prefixed by role:
   down through the `test-matrix` input.
 - `bot-*.yaml`: scheduled automation that opens PRs or acts on runs (format files, pin actions, sync
   `.make/`, cancel stale runs).
+- `release-sign-assets.yaml`: on a published release (or manually for a tag), attaches a signed
+  source archive (Sigstore bundle) to the release so the Scorecard Signed-Releases check has assets.
 - `security-*.yaml`: dependency review and OSSF Scorecard.
 
 Conventions:
