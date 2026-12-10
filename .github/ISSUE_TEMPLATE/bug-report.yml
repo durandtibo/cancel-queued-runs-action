@@ -35,11 +35,11 @@ body:
 
         ```yaml
         # Your workflow configuration
-        - uses: durandtibo/cancel-queued-runs-action@v1.9
+        - uses: durandtibo/cancel-queued-runs-action@v3.0.1
           with:
-            github_token: ${{ secrets.GITHUB_TOKEN }}
+            github-token: ${{ secrets.GITHUB_TOKEN }}
             repo: ${{ github.repository }}
-            max_age_hours: 24
+            max-age-hours: 24
         ```
 
         ```
@@ -52,12 +52,12 @@ body:
       label: Environment
       description: |
         Please provide information about your environment:
-        - Action version (e.g., v1.7)
+        - Action version (e.g., v3.0.1)
         - Runner OS (e.g., ubuntu-latest, macos-latest)
         - GitHub CLI version (run `gh --version`)
         - Any other relevant environment details
       placeholder: |
-        - Action version: v1.7
+        - Action version: v3.0.1
         - Runner: ubuntu-latest
         - GitHub CLI: gh version 2.40.0
     validations:

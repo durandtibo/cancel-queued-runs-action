@@ -15,7 +15,7 @@
 #     can be overridden in the GitHub web UI when run manually
 #
 # Uses:
-#   - durandtibo/cancel-queued-runs-action@v3.0.0
+#   - durandtibo/cancel-queued-runs-action@v3.0.1
 #     Specialized action for managing workflow run queue
 #
 # Purpose:
@@ -49,7 +49,7 @@ jobs:
       actions: write
 
     steps:
-      - uses: durandtibo/cancel-queued-runs-action@0ba2e858302a043106df9d58f05bb083b9695236 # ratchet:durandtibo/cancel-queued-runs-action@v3.0.0
+      - uses: durandtibo/cancel-queued-runs-action@443fa1dd1c4fe263b9fcc0146fabd65fd3c7a4d3 # ratchet:durandtibo/cancel-queued-runs-action@v3.0.1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repo: ${{ github.repository }}

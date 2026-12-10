@@ -6,8 +6,8 @@ We release patches for security vulnerabilities. The following versions are curr
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 2.0     | :white_check_mark: |
-| < 2.0   | :x:                |
+| 3.0.x   | :white_check_mark: |
+| < 3.0   | :x:                |
 
 ## Reporting a Vulnerability
 
@@ -59,7 +59,7 @@ When using this action:
 
    ```yaml
    # Good
-   uses: durandtibo/cancel-queued-runs-action@v3.0.0
+   uses: durandtibo/cancel-queued-runs-action@v3.0.1
 
    # Avoid
    uses: durandtibo/cancel-queued-runs-action@main

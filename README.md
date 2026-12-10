@@ -17,12 +17,12 @@ jobs:
     permissions:
       actions: write
     steps:
-      - uses: durandtibo/cancel-queued-runs-action@v3.0.0
+      - uses: durandtibo/cancel-queued-runs-action@v3.0.1
         with:
           max-age-hours: 24
 ```
 
-Releases are immutable exact version tags (`v3.0.0`, ...): there is no floating tag, so upgrade by
+Releases are immutable exact version tags (`v3.0.1`, ...): there is no floating tag, so upgrade by
 changing the version. For the best supply-chain safety, pin the commit SHA of a release.
 The job needs `actions: write` (it includes read). `gh` and `jq` are used and are on the
 GitHub-hosted runners (Linux and macOS; Windows is not supported).
@@ -71,7 +71,7 @@ the ones that would be cancelled.
 Preview what would be cancelled (use it the first time):
 
 ```yaml
-- uses: durandtibo/cancel-queued-runs-action@v3.0.0
+- uses: durandtibo/cancel-queued-runs-action@v3.0.1
   with:
     dry-run: true
 ```
@@ -79,7 +79,7 @@ Preview what would be cancelled (use it the first time):
 Only the runs of one workflow, on one branch, triggered by one event:
 
 ```yaml
-- uses: durandtibo/cancel-queued-runs-action@v3.0.0
+- uses: durandtibo/cancel-queued-runs-action@v3.0.1
   with:
     max-age-hours: 12
     workflow: ci.yaml
@@ -101,7 +101,7 @@ jobs:
       actions: write
     steps:
       - id: cancel
-        uses: durandtibo/cancel-queued-runs-action@v3.0.0
+        uses: durandtibo/cancel-queued-runs-action@v3.0.1
         with:
           statuses: queued,waiting
       - run: echo "Cancelled ${{ steps.cancel.outputs.cancelled-count }} run(s)"
