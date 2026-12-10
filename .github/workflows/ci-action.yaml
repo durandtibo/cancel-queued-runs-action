@@ -101,7 +101,7 @@ jobs:
       - name: Dry run of the action (released)
         id: released
         if: ${{ inputs.use-released }}
-        uses: durandtibo/cancel-queued-runs-action@0ba2e858302a043106df9d58f05bb083b9695236 # ratchet:durandtibo/cancel-queued-runs-action@v3.0.0
+        uses: durandtibo/cancel-queued-runs-action@443fa1dd1c4fe263b9fcc0146fabd65fd3c7a4d3 # ratchet:durandtibo/cancel-queued-runs-action@v3.0.1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repo: ${{ github.repository }}
@@ -146,7 +146,7 @@ jobs:
           dry-run: true
       - name: Positive run before a failure case (released)
         if: ${{ inputs.use-released && matrix.case.released && matrix.case.expect == 'failure' }}
-        uses: durandtibo/cancel-queued-runs-action@0ba2e858302a043106df9d58f05bb083b9695236 # ratchet:durandtibo/cancel-queued-runs-action@v3.0.0
+        uses: durandtibo/cancel-queued-runs-action@443fa1dd1c4fe263b9fcc0146fabd65fd3c7a4d3 # ratchet:durandtibo/cancel-queued-runs-action@v3.0.1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repo: ${{ github.repository }}
@@ -173,7 +173,7 @@ jobs:
         id: released
         if: ${{ inputs.use-released && matrix.case.released }}
         continue-on-error: true
-        uses: durandtibo/cancel-queued-runs-action@0ba2e858302a043106df9d58f05bb083b9695236 # ratchet:durandtibo/cancel-queued-runs-action@v3.0.0
+        uses: durandtibo/cancel-queued-runs-action@443fa1dd1c4fe263b9fcc0146fabd65fd3c7a4d3 # ratchet:durandtibo/cancel-queued-runs-action@v3.0.1
         with:
           github-token: ${{ matrix.case.inputs['github-token'] || secrets.GITHUB_TOKEN }}
           repo: ${{ matrix.case.inputs.repo || github.repository }}

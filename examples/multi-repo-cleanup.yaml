@@ -25,7 +25,7 @@ jobs:
           - my-org/repo-b
           - my-org/repo-c
     steps:
-      - uses: durandtibo/cancel-queued-runs-action@v3.0.0
+      - uses: durandtibo/cancel-queued-runs-action@v3.0.1
         with:
           github-token: ${{ secrets.CANCEL_RUNS_TOKEN }}
           repo: ${{ matrix.repo }}
