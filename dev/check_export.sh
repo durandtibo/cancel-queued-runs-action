@@ -50,13 +50,13 @@ size="$(wc -c <"$archive" | tr -d ' ')"
 
 status=0
 for f in $REQUIRED; do
-	if ! printf '%s\n' "$actual" | grep -Fxq -- "$f"; then
+	if ! grep -Fxq -- "$f" <<<"$actual"; then
 		echo "❌ $f is needed but is not exported (check .gitattributes)" >&2
 		status=1
 	fi
 done
 for d in $IGNORED; do
-	if printf '%s\n' "$actual" | grep -Fq -- "$d"; then
+	if grep -Fq -- "$d" <<<"$actual"; then
 		echo "❌ $d is exported but must be ignored (check .gitattributes)" >&2
 		status=1
 	fi

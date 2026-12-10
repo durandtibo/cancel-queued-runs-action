@@ -72,3 +72,15 @@ make_repo() {
 	[ "$status" -eq 1 ]
 	[[ "$output" == *"bytes"* ]] || false
 }
+
+# A listing bigger than the pipe buffer: a `printf | grep -q` would get SIGPIPE under pipefail.
+@test "finds the required files when the file list is long" {
+	local dir files=() i
+	dir="z$(printf 'd%.0s' {1..120})"
+	for i in $(seq 600); do
+		files+=("${dir}/$(printf 'f%.0s' {1..90})${i}")
+	done
+	make_repo '' "${files[@]}"
+	run "${SCRIPT}"
+	[[ "$output" != *"is needed but is not exported"* ]] || false
+}

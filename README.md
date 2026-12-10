@@ -27,6 +27,10 @@ changing the version. For the best supply-chain safety, pin the commit SHA of a 
 The job needs `actions: write` (it includes read). `gh` and `jq` are used and are on the
 GitHub-hosted runners (Linux and macOS; Windows is not supported).
 
+A workflow attaches a source archive and its Sigstore bundle (`.sigstore.json`) to each new
+release. Check a downloaded archive with
+`gh attestation verify <archive> --repo durandtibo/cancel-queued-runs-action`.
+
 ## 🛠 Inputs
 
 | Input                       | Default                    | Description                                                                                                                                                            |
