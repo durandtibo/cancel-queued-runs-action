@@ -109,9 +109,9 @@ count_found() {
 		seen="$seen$status "
 		n=$(gh api --method GET "$path" -f status="$status" -f per_page=1 \
 			${extra[@]+"${extra[@]}"} --jq '.total_count' 2>/dev/null) || {
-				echo "-"
-				return 0
-			}
+			echo "-"
+			return 0
+		}
 		[[ $n =~ ^[0-9]+$ ]] || {
 			echo "-"
 			return 0
