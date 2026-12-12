@@ -107,11 +107,11 @@ count_found() {
 	for status in ${STATUSES//[ ,]/ }; do
 		case "$seen" in *" $status "*) continue ;; esac
 		seen="$seen$status "
-		n=$(gh api --method GET "$path" -f status="$status" -f per_page=1 \
-			${extra[@]+"${extra[@]}"} --jq '.total_count' 2>/dev/null) || {
-				echo "-"
-				return 0
-			}
+		if ! n=$(gh api --method GET "$path" -f status="$status" -f per_page=1 \
+			${extra[@]+"${extra[@]}"} --jq '.total_count' 2>/dev/null); then
+			echo "-"
+			return 0
+		fi
 		[[ $n =~ ^[0-9]+$ ]] || {
 			echo "-"
 			return 0
